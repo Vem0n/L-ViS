@@ -1,0 +1,16 @@
+[Unit]
+Description=Voice Assistant (Jarvis)
+After=pipewire.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/voice-assistant
+ExecStart=%h/voice-assistant/bin/python3 %h/voice-assistant/listen.py
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=%h/voice-assistant/.env
+Environment=PATH=%h/.local/bin:%h/voice-assistant/bin:/usr/local/bin:/usr/bin:/bin
+Environment=KUBECONFIG=%h/.kube/config
+
+[Install]
+WantedBy=default.target

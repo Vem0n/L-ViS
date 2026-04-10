@@ -1,0 +1,23 @@
+# Python venv
+bin/
+lib/
+lib64/
+include/
+share/
+pyvenv.cfg
+__pycache__/
+*.pyc
+
+# Environment / secrets
+.env
+.secrets/
+
+# Audio models / large files
+*.onnx
+*.wav
+
+# Conversation logs
+conversations/
+
+# Transcription logs
+transcriptions.txt
