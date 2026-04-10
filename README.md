@@ -12,6 +12,10 @@ A local voice assistant pipeline that uses wake word detection, speech-to-text, 
 
 Responses are streamed at the sentence level. TTS starts speaking the first sentence while Claude is still generating the rest.
 
+## Use Case
+
+This runs on my homelab alongside a k3s cluster. Through the script system, I can ask for quick status reports on pods, services, and logs while cooking or doing anything else around the house without having to SSH into the box and scour through logs manually. Wake word, ask a question, get a spoken answer.
+
 ## Setup
 
 ### Requirements
