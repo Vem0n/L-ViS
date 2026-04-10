@@ -44,7 +44,7 @@ nano .env
 | `ELEVENLABS_API_KEY` | API key, see [ElevenLabs docs](https://elevenlabs.io/docs/api-reference/authentication) |
 | `ELEVENLABS_VOICE_ID` | Voice to use, see [ElevenLabs voice docs](https://elevenlabs.io/docs/api-reference/get-voices) |
 | `DEEPGRAM_API_KEY` | API key, see [Deepgram docs](https://developers.deepgram.com/docs/create-additional-api-keys) |
-| `MIC_DEVICE` | Microphone device index (use `mic_test.py` to find yours) |
+| `MIC_DEVICE` | Microphone device index (use `python -m sounddevice` to list available devices) |
 | `GOODBYE_PATTERNS` | Comma-separated phrases that end a conversation |
 
 **Optional (have defaults):**
