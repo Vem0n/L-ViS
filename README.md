@@ -95,6 +95,24 @@ LLMs can be prompt injected or otherwise compromised. On Linux machines it is re
 
 This way, even if the LLM is manipulated into running something malicious, the blast radius is limited to the service user's permissions.
 
+## Roadmap
+
+### Wake word gatekeeper
+
+The lowered wake detection threshold catches more true positives but lets through false positives. To counter this, a secondary verification layer using [faster-whisper](https://github.com/SYSTRAN/faster-whisper) will run alongside OpenWakeWord. When the wake model fires, faster-whisper saves its buffered transcription of the trigger phrase. A gatekeeper then fuzzy-matches it against accepted variations ("Hey Jarvis", "Hey Jayvis", etc.) using Levenshtein distance. Only if the match passes does the system proceed to record.
+
+### Swappable LLM backend
+
+Claude Code CLI will be replaced with a model-agnostic backend. The assistant will support bring-your-own-key configuration, where users point it at any compatible API endpoint or local model. This also eliminates the conversation persistence hack, as a proper conversational model handles context natively.
+
+### STT correction layer
+
+A small conversational model will sit between Deepgram and the main LLM to clean up garbled transcriptions. Deepgram sometimes produces phonetic approximations that lose meaning ("God of War" becomes "Golf of Warp"). The correction model reconstructs likely intent from context before the main LLM ever sees the input.
+
+### Model hot swapping
+
+The existing conversation log and transcript system will be repurposed as a portable context format. When switching LLM backends mid-conversation, the logs get fed to the new model to restore context, turning what was originally a persistence workaround into a model portability feature.
+
 ## Caveats
 
 ### Claude Code as the LLM layer
