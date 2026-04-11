@@ -65,7 +65,7 @@ def transcribe_deepgram(audio_int16):
     req = urllib.request.Request(url, data=wav_data, method="POST")
     req.add_header("Authorization", f"Token {DEEPGRAM_API_KEY}")
     req.add_header("Content-Type", "audio/wav")
-    with urllib.request.urlopen(req) as resp:
+    with urllib.request.urlopen(req) as resp:  # nosec B310 - URL is hardcoded Deepgram API endpoint
         result = json.loads(resp.read())
     return result["results"]["channels"][0]["alternatives"][0]["transcript"]
 

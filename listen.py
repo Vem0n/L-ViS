@@ -9,7 +9,7 @@ import wave
 import urllib.request
 from elevenlabs import ElevenLabs
 from datetime import datetime
-import subprocess
+import subprocess  # nosec B404 - subprocess is core to this project's audio playback and LLM invocation
 import os
 import glob
 import time
@@ -92,7 +92,7 @@ def speak(text):
             model_id=ELEVENLABS_MODEL,
         )
         # Pipe audio directly to mpv for immediate playback
-        mpv = subprocess.Popen(
+        mpv = subprocess.Popen(  # nosec B603 B607 - mpv with hardcoded args for audio playback
             ["mpv", "--no-terminal", "--no-cache", "-"],
             stdin=subprocess.PIPE,
             stdout=subprocess.DEVNULL,
@@ -135,7 +135,7 @@ def transcribe_deepgram(audio_int16):
     req = urllib.request.Request(url, data=wav_data, method="POST")
     req.add_header("Authorization", f"Token {DEEPGRAM_API_KEY}")
     req.add_header("Content-Type", "audio/wav")
-    with urllib.request.urlopen(req) as resp:
+    with urllib.request.urlopen(req) as resp:  # nosec B310 - URL is hardcoded Deepgram API endpoint
         result = json.loads(resp.read())
     return result["results"]["channels"][0]["alternatives"][0]["transcript"]
 
@@ -173,7 +173,7 @@ def mic_thread(stream):
                 listening_for_wake.clear()
                 wake.reset()
                 if WAKE_SOUND:
-                    subprocess.Popen(["mpv", "--no-terminal", WAKE_SOUND], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    subprocess.Popen(["mpv", "--no-terminal", WAKE_SOUND], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # nosec B603 B607 - mpv with hardcoded args for wake sound
                 wake_detected.set()
         else:
             # Between states — keep feeding audio to wake model to maintain context
@@ -228,7 +228,7 @@ try:
             t_transcribe = time.time()
             print("Transcribing...")
             # Start thinking sound
-            thinking_proc = subprocess.Popen(
+            thinking_proc = subprocess.Popen(  # nosec B603 B607 - mpv with hardcoded args for thinking sound
                 ["mpv", "--no-terminal", "--loop", THINKING_SOUND],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
@@ -249,7 +249,7 @@ try:
                 env.pop("CLAUDECODE", None)
                 env["KUBECONFIG"] = os.environ.get("KUBECONFIG", os.path.expanduser("~/.kube/config"))
 
-                proc = subprocess.Popen(
+                proc = subprocess.Popen(  # nosec B603 B607 - claude CLI invocation with controlled args
                     ["claude", "-p", "--model", os.environ.get("CLAUDE_MODEL", "claude-sonnet-4-6"),
                      "--effort", "medium",
                      "--output-format", "stream-json", "--verbose",
