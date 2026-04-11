@@ -1,0 +1,46 @@
+name: Sync Experimental
+
+on:
+  push:
+    branches: [development]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  sync:
+    name: Create sync PR to experimental
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          fetch-depth: 0
+
+      - name: Create PR from development to experimental
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        with:
+          script: |
+            const { data: pulls } = await github.rest.pulls.list({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              head: `${context.repo.owner}:development`,
+              base: 'experimental',
+              state: 'open',
+            });
+
+            if (pulls.length > 0) {
+              console.log(`Sync PR already exists: #${pulls[0].number}`);
+              return;
+            }
+
+            const { data: pr } = await github.rest.pulls.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Sync development -> experimental',
+              head: 'development',
+              base: 'experimental',
+              body: 'Automated sync of latest development changes to experimental.',
+            });
+
+            console.log(`Created sync PR: #${pr.number}`);
